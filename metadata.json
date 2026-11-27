@@ -1,0 +1,6 @@
+{
+  "name": "Q-BOT",
+  "description": "منصة سفير الجودة الذكي لكلية التمريض – جامعة الفيوم لنشر ثقافة الجودة والاعتماد الأكاديمي",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and learning/quiz progress stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User full display name" },
+        "email": { "type": "string", "description": "User email address (PII)" },
+        "academicRole": {
+          "type": "string",
+          "enum": ["student", "faculty", "assistant", "staff", "qa_member"],
+          "description": "User role within Faculty of Nursing"
+        },
+        "points": { "type": "integer", "description": "Total earned points" },
+        "level": { "type": "integer", "description": "Current ambassador level (1-4)" },
+        "quizzesCompleted": { "type": "integer", "description": "Completed quizzes count" },
+        "lessonsCompleted": { "type": "integer", "description": "Completed lessons count" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "academicRole", "points", "level", "quizzesCompleted", "lessonsCompleted", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII standing entry for group challenges and community count.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "academicRole": { "type": "string" },
+        "points": { "type": "integer" },
+        "level": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "academicRole", "points", "level", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized content administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "addedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "addedBy", "createdAt"]
+    },
+    "QualityTopic": {
+      "title": "QualityTopic",
+      "description": "Quality and accreditation educational topic.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "officialInfo": { "type": "string" },
+        "simplifiedExplanation": { "type": "string" },
+        "referenceSource": { "type": "string" },
+        "requestCount": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "officialInfo", "simplifiedExplanation", "referenceSource", "requestCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "QaEntry": {
+      "title": "QaEntry",
+      "description": "Frequently asked question and curated official answer.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "topicCategory": { "type": "string" },
+        "referenceSource": { "type": "string" },
+        "askCount": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "topicCategory", "referenceSource", "askCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official announcement or alert from Quality Assurance Unit.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "priority": { "type": "string", "enum": ["normal", "important", "urgent"] },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "priority", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LibraryDocument": {
+      "title": "LibraryDocument",
+      "description": "Official document metadata in the Smart Quality Library.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "issuer": { "type": "string" },
+        "issueYear": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileType": { "type": "string" },
+        "chunkCount": { "type": "integer" },
+        "indexed": { "type": "boolean" },
+        "contentPreview": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "issuer", "issueYear", "category", "description", "fileName", "fileType", "chunkCount", "indexed", "contentPreview", "createdBy", "createdAt", "updatedAt"]
+    },
+    "DocumentChunk": {
+      "title": "DocumentChunk",
+      "description": "Searchable text chunk extracted from a LibraryDocument for RAG retrieval.",
+      "type": "object",
+      "properties": {
+        "docId": { "type": "string" },
+        "docTitle": { "type": "string" },
+        "issuer": { "type": "string" },
+        "issueYear": { "type": "string" },
+        "chunkIndex": { "type": "integer" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docId", "docTitle", "issuer", "issueYear", "chunkIndex", "content", "createdAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Quiz or competition in Q-BOT CHALLENGE.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "topicCategory": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "quizType": { "type": "string" },
+        "pointsPerQuestion": { "type": "integer" },
+        "learningLevel": { "type": "integer" },
+        "questionCount": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "topicCategory", "difficulty", "quizType", "pointsPerQuestion", "learningLevel", "questionCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "description": "Individual question inside a Quiz.",
+      "type": "object",
+      "properties": {
+        "quizId": { "type": "string" },
+        "questionText": { "type": "string" },
+        "questionType": { "type": "string", "enum": ["mcq", "true_false", "find_error", "fill_blank", "scenario"] },
+        "options": { "type": "array" },
+        "correctAnswer": { "type": "string" },
+        "explanation": { "type": "string" },
+        "points": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quizId", "questionText", "questionType", "options", "correctAnswer", "explanation", "points", "difficulty", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded quiz attempt result for user and analytics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "quizId": { "type": "string" },
+        "quizTitle": { "type": "string" },
+        "score": { "type": "integer" },
+        "maxScore": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "passed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "quizId", "quizTitle", "score", "maxScore", "percentage", "passed", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "User chat session metadata for history and analytics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "firstQuestion": { "type": "string" },
+        "topicMatched": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "firstQuestion", "topicMatched", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Message stored inside a user's ChatSession.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "sourcesUsed": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "sourcesUsed", "createdAt"]
+    },
+    "LearningLesson": {
+      "title": "LearningLesson",
+      "description": "Interactive lesson in the 4-level Quality Learning System.",
+      "type": "object",
+      "properties": {
+        "levelNumber": { "type": "integer" },
+        "levelTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "activityPrompt": { "type": "string" },
+        "pointsReward": { "type": "integer" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["levelNumber", "levelTitle", "title", "summary", "activityPrompt", "pointsReward", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "User completion marker for a learning lesson.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string" },
+        "levelNumber": { "type": "integer" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "levelNumber", "completedAt"]
+    },
+    "QaUnitInfo": {
+      "title": "QaUnitInfo",
+      "description": "Editable Quality Assurance Unit overview page content.",
+      "type": "object",
+      "properties": {
+        "mission": { "type": "string" },
+        "vision": { "type": "string" },
+        "objectives": { "type": "array" },
+        "responsibilities": { "type": "array" },
+        "cultureRole": { "type": "string" },
+        "studentRole": { "type": "string" },
+        "participationImportance": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mission", "vision", "objectives", "responsibilities", "cultureRole", "studentRole", "participationImportance", "updatedBy", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin edit history and JSON backup log.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "adminName": { "type": "string" },
+        "actionType": { "type": "string", "enum": ["CREATE", "UPDATE", "DELETE", "BACKUP"] },
+        "entityType": { "type": "string" },
+        "entityTitle": { "type": "string" },
+        "details": { "type": "string" },
+        "snapshotJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminName", "actionType", "entityType", "entityTitle", "details", "snapshotJson", "createdAt"]
+    },
+    "TeamChallenge": {
+      "title": "TeamChallenge",
+      "description": "Collaborative team challenge for Faculty of Nursing quality culture.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "teamName": { "type": "string" },
+        "topicCategory": { "type": "string" },
+        "targetScore": { "type": "integer" },
+        "currentScore": { "type": "integer" },
+        "participantCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "teamName", "topicCategory", "targetScore", "currentScore", "participantCount", "active", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles with PII restricted to owner and admins."
+    },
+    "/users/{userId}/lesson_progress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-user completed lessons."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Non-PII community challenge points and ambassador levels."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin UIDs managed by the primary owner."
+    },
+    "/topics/{topicId}": {
+      "schema": { "$ref": "#/entities/QualityTopic" },
+      "description": "Quality and accreditation knowledge topics."
+    },
+    "/qa_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/QaEntry" },
+      "description": "Frequently asked questions and curated answers."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Quality Unit announcements and alerts."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/LibraryDocument" },
+      "description": "Smart Quality Library documents."
+    },
+    "/documents/{docId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/DocumentChunk" },
+      "description": "Indexed searchable text chunks for RAG."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Q-BOT CHALLENGE quizzes and competitions."
+    },
+    "/quizzes/{quizId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuizQuestion" },
+      "description": "Questions belonging to a quiz."
+    },
+    "/quiz_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Recorded quiz results."
+    },
+    "/chat_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "AI chat sessions for user history and analytics."
+    },
+    "/chat_sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Messages inside a chat session."
+    },
+    "/learning_lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/LearningLesson" },
+      "description": "4-level interactive quality learning lessons."
+    },
+    "/qa_unit_info/{docId}": {
+      "schema": { "$ref": "#/entities/QaUnitInfo" },
+      "description": "Quality Assurance Unit overview document."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin change history and JSON backups."
+    },
+    "/team_challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/TeamChallenge" },
+      "description": "Collaborative team quality challenges."
+    }
+  }
+}

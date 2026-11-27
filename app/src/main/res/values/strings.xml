@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Q-BOT</string>
+    <string name="app_subtitle">منصة سفير الجودة الذكي • كلية التمريض – جامعة الفيوم</string>
+    <string name="app_slogan">«معًا نحقق الجودة.. معًا نصنع الفرق»</string>
+    <string name="welcome_message">أهلًا بك في عالم الجودة! أنا Q-BOT، سفير الجودة الذكي بكلية التمريض جامعة الفيوم. كيف يمكنني مساعدتك اليوم؟</string>
+    <string name="sign_in_google">تسجيل الدخول بحساب Google</string>
+    <string name="cd_qbot_mascot">شخصية Q-BOT سفير الجودة الذكي</string>
+    <string name="official_signature">فكرة وإعداد وتصميم:\nصابرين علي عبدالمجيد\nالمنسق الإداري بوحدة ضمان الجودة\nكلية التمريض – جامعة الفيوم</string>
+    <string name="daily_quality_tip_title">نصيحة اليوم عن الجودة</string>
+    <string name="daily_tip_auto_refresh">تتجدد كل 24 ساعة</string>
+    <string name="daily_tip_ask_qbot">اسأل Q-BOT عن تطبيقها</string>
+    <string name="cd_daily_tip_share">مشاركة نصيحة اليوم عن الجودة</string>
+    <string name="dashboard_title">لوحة الإنجازات والتقدم</string>
+    <string name="dashboard_subtitle">متابعة تطورك في معايير الجودة بالرسوم البيانية</string>
+    <string name="glossary_title">قاموس المصطلحات الأكاديمية</string>
+    <string name="glossary_subtitle">شرح مبسط لمفاهيم الجودة والاعتماد لطلاب التمريض</string>
+    <string name="quick_quality_quiz_title">اختبارات الجودة السريعة</string>
+    <string name="quick_quiz_daily_badge">سؤال يومي • +15 نقطة</string>
+    <string name="ambassador_badge_title">سفير الجودة</string>
+    <string name="cd_user_profile">الملف الشخصي وشارة سفير الجودة</string>
+    <string name="user_guide_title">دليل المستخدم</string>
+    <string name="user_guide_subtitle">خطوات بسيطة للاستفادة الكاملة من منصة Q-BOT</string>
+</resources>
